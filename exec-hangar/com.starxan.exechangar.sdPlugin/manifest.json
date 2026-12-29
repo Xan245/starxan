@@ -1,0 +1,246 @@
+{
+ "Name": "Exec Hangar",
+ "Version": "1.0.0.0",
+ "Author": "Xan245",
+ "UUID": "com.starxan.exechangar",
+ "Description": "Executive hangar cycle and keycard timers.",
+ "Category": "Exec Hangar",
+ "CategoryIcon": "imgs/status",
+ "Icon": "imgs/plugin",
+ "SDKVersion": 2,
+ "Software": {
+  "MinimumVersion": "6.5"
+ },
+ "OS": [
+  {
+   "Platform": "windows",
+   "MinimumVersion": "10"
+  },
+  {
+   "Platform": "mac",
+   "MinimumVersion": "12"
+  }
+ ],
+ "Nodejs": {
+  "Version": "20"
+ },
+ "CodePath": "bin/plugin.js",
+ "Actions": [
+  {
+   "Name": "Hangar open/close timer",
+   "UUID": "com.starxan.exechangar.status",
+   "Icon": "imgs/status",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/status",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/hangar.html",
+   "Tooltip": "Executive Hangar Timer"
+  },
+  {
+   "Name": "Hangar compact (lights and timer)",
+   "UUID": "com.starxan.exechangar.compact",
+   "Icon": "imgs/status",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/status",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/hangar.html",
+   "Tooltip": "Executive Hangar Lights and Timer"
+  },
+  {
+   "Name": "Hangar light 1",
+   "UUID": "com.starxan.exechangar.light1",
+   "Icon": "imgs/light",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/light",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Executive Hangar Light 1",
+   "PropertyInspectorPath": "ui/light.html"
+  },
+  {
+   "Name": "Hangar light 2",
+   "UUID": "com.starxan.exechangar.light2",
+   "Icon": "imgs/light",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/light",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Executive Hangar Light 2",
+   "PropertyInspectorPath": "ui/light.html"
+  },
+  {
+   "Name": "Hangar light 3",
+   "UUID": "com.starxan.exechangar.light3",
+   "Icon": "imgs/light",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/light",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Executive Hangar Light 3",
+   "PropertyInspectorPath": "ui/light.html"
+  },
+  {
+   "Name": "Hangar light 4",
+   "UUID": "com.starxan.exechangar.light4",
+   "Icon": "imgs/light",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/light",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Executive Hangar Light 4",
+   "PropertyInspectorPath": "ui/light.html"
+  },
+  {
+   "Name": "Hangar light 5",
+   "UUID": "com.starxan.exechangar.light5",
+   "Icon": "imgs/light",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/light",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Executive Hangar Light 5",
+   "PropertyInspectorPath": "ui/light.html"
+  },
+  {
+   "Name": "Blue key timer",
+   "UUID": "com.starxan.exechangar.blue",
+   "Icon": "imgs/blue",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/blue",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/pi.html",
+   "Tooltip": "Blue Keycard Timer (optional, not included in the page layout by default)"
+  },
+  {
+   "Name": "Compboard timer",
+   "UUID": "com.starxan.exechangar.board",
+   "Icon": "imgs/board",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/board",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/pi.html",
+   "Tooltip": "Compboard Timer"
+  },
+  {
+   "Name": "Red key timer",
+   "UUID": "com.starxan.exechangar.red",
+   "Icon": "imgs/red",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/red",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/pi.html",
+   "Tooltip": "Red Keycard Timer (optional, not included in the page layout by default)"
+  },
+  {
+   "Name": "Ghost Arena Cryptokey Timer",
+   "UUID": "com.starxan.exechangar.purple",
+   "Icon": "imgs/purple",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/purple",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/pi.html",
+   "Tooltip": "Vault Loot Room and Crypt Keycard Timer"
+  },
+  {
+   "Name": "Ghost Arena Vault Timer",
+   "UUID": "com.starxan.exechangar.vault",
+   "Icon": "imgs/blue",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/blue",
+     "ShowTitle": false
+    }
+   ],
+   "PropertyInspectorPath": "ui/vault.html",
+   "Tooltip": "Vault Door Timer"
+  }
+ ]
+}

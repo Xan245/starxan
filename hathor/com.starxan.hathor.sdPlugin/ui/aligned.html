@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px system-ui;color:#ddd;margin:12px}label{display:block;margin:8px 0}input{box-sizing:border-box;width:75%;background:#333;color:#fff;border:1px solid #666;padding:5px}</style>
+<div id="f"></div><p>Press to mark the next number. Hold to clear.</p>
+<script>
+const fields=[];
+let ws,uuid,action,s={};
+const send=(event,payload)=>ws.send(JSON.stringify({event,action,context:uuid,payload}));
+function connectElgatoStreamDeckSocket(port,id,register,info,actionInfo){
+  uuid=id;const a=JSON.parse(actionInfo);action=a.action;s=a.payload.settings||{};
+  ws=new WebSocket("ws://127.0.0.1:"+port);ws.onopen=()=>ws.send(JSON.stringify({event:register,uuid}));
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.event==="didReceiveSettings")s=m.payload.settings};
+  for(const [key,label,test] of fields){
+    const l=document.createElement("label"),i=document.createElement("input");
+    l.textContent=label;i.value=s[key]??(key==="seconds"?7200:"");
+    i[key==="seconds"?"onchange":"oninput"]=()=>{s[key]=i.value;send("setSettings",s)};
+    l.append(document.createElement("br"),i);
+    if(test){const b=document.createElement("button");b.textContent="Test";b.onclick=e=>{e.preventDefault();send("sendToPlugin",{test:i.value})};l.append(b)}
+    document.getElementById("f").append(l);
+  }
+}
+</script>

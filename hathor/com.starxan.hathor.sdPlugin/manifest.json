@@ -1,0 +1,84 @@
+{
+ "Name": "Hathor",
+ "Version": "1.0.0.0",
+ "Author": "Xan245",
+ "UUID": "com.starxan.hathor",
+ "Description": "Battery, alignment and timer keys for Hathor.",
+ "Category": "Hathor",
+ "CategoryIcon": "imgs/battery",
+ "Icon": "imgs/plugin",
+ "SDKVersion": 2,
+ "Software": {
+  "MinimumVersion": "6.5"
+ },
+ "OS": [
+  {
+   "Platform": "windows",
+   "MinimumVersion": "10"
+  },
+  {
+   "Platform": "mac",
+   "MinimumVersion": "12"
+  }
+ ],
+ "Nodejs": {
+  "Version": "20"
+ },
+ "CodePath": "bin/plugin.js",
+ "Actions": [
+  {
+   "Name": "Battery",
+   "UUID": "com.starxan.hathor.battery",
+   "Icon": "imgs/battery",
+   "PropertyInspectorPath": "ui/battery.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": false,
+   "States": [
+    {
+     "Image": "imgs/battery",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Hathor Battery Status"
+  },
+  {
+   "Name": "Aligned",
+   "UUID": "com.starxan.hathor.aligned",
+   "Icon": "imgs/aligned",
+   "PropertyInspectorPath": "ui/aligned.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/aligned",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Hathor Alignment Status"
+  },
+  {
+   "Name": "Cave close timer",
+   "UUID": "com.starxan.hathor.timer",
+   "Icon": "imgs/timer",
+   "PropertyInspectorPath": "ui/timer.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/timer",
+     "ShowTitle": false
+    }
+   ],
+   "Tooltip": "Hathor Cave Closure Timer"
+  }
+ ]
+}

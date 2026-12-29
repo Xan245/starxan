@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px system-ui;color:#ddd;margin:12px}</style>
+<p>Press when this light has just turned green. Hold when it has just gone out.</p>
+<script>
+function connectElgatoStreamDeckSocket(port,uuid,register){
+  const ws=new WebSocket("ws://127.0.0.1:"+port);ws.onopen=()=>ws.send(JSON.stringify({event:register,uuid}));
+}
+</script>

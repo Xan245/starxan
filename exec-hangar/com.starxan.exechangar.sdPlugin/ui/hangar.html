@@ -1,0 +1,34 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px system-ui;color:#ddd;margin:12px}label{display:block;margin:6px 0}fieldset{border:1px solid #555;margin:10px 0}input:not([type=checkbox]){box-sizing:border-box;width:70%;background:#333;color:#fff;border:1px solid #666;padding:5px}</style>
+<div id="f"></div><p>Press to mute or unmute. Hold to sync from the site.</p>
+<script>
+const FIELDS=[],ALERTS=[["light", "A light changes"], ["warnOpen", "5 minutes before opening"], ["open", "Hangar opens"], ["warnClose", "5 minutes before closing"], ["close", "Hangar closes"]],BLINKS=[["open", "Last 5 minutes before opening"], ["close", "Last 5 minutes before closing"]],MODE="map";
+let ws,uuid,action,s={};
+const send=(event,payload)=>ws.send(JSON.stringify({event,action,context:uuid,payload}));
+const save=()=>send("setSettings",s);
+const make=(tag,props={})=>Object.assign(document.createElement(tag),props);
+function group(title){const g=make("fieldset");g.append(make("legend",{textContent:title}));document.getElementById("f").append(g);return g}
+function tick(parent,text,on,change){const l=make("label"),c=make("input",{type:"checkbox",checked:on});c.onchange=()=>{change(c.checked);save()};l.append(c," "+text);parent.append(l)}
+function box(parent,text,value,change,event="oninput"){const l=make("label",{textContent:text}),i=make("input",{value});i[event]=()=>{change(i.value);save()};l.append(make("br"),i);parent.append(l);return [l,i]}
+const phrase=id=>(MODE==="map"?(s.say||{})[id]:MODE==="string"?s.say:s[id])||"";
+function setPhrase(id,v){if(MODE==="map")s.say={...s.say,[id]:v};else if(MODE==="string")s.say=v;else s[id]=v}
+function connectElgatoStreamDeckSocket(port,id,register,info,actionInfo){
+  uuid=id;const a=JSON.parse(actionInfo);action=a.action;s=a.payload.settings||{};
+  const muted=String(s.sound)==="false";
+  s.snd=s.snd||Object.fromEntries(ALERTS.map(x=>[x[0],!muted]));
+  s.blk=s.blk||Object.fromEntries(BLINKS.map(x=>[x[0],s.blink===true&&x[0]!=="half"]));
+  delete s.sound;delete s.blink;
+  ws=new WebSocket("ws://127.0.0.1:"+port);ws.onopen=()=>ws.send(JSON.stringify({event:register,uuid}));
+  ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.event==="didReceiveSettings")s={...s,...m.payload.settings}};
+  const top=document.getElementById("f");
+  for(const [key,text,def] of FIELDS)box(top,text,s[key]??def,v=>s[key]=v,key==="seconds"?"onchange":"oninput");
+  for(const [aid,text] of ALERTS){
+    const g=group(text);
+    tick(g,"Sound",s.snd[aid]!==false,v=>s.snd[aid]=v);
+    const [l,i]=box(g,"Spoken phrase (blank = beeps)",phrase(aid),v=>setPhrase(aid,v));
+    const b=make("button",{textContent:"Test",type:"button"});b.onclick=e=>{e.preventDefault();send("sendToPlugin",{test:i.value})};l.append(b);
+  }
+  const g=group("Blink");
+  for(const [bid,text] of BLINKS)tick(g,text,s.blk[bid]===true,v=>s.blk[bid]=v);
+}
+</script>
