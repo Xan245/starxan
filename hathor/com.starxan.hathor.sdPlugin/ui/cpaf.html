@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px system-ui;color:#ddd;margin:12px}label{display:block;margin:6px 0}fieldset{border:1px solid #555;margin:10px 0}input:not([type=checkbox]){box-sizing:border-box;width:75%;background:#333;color:#fff;border:1px solid #666;padding:5px}</style>
+<p>Press: Not aligned -&gt; In progress -&gt; Aligned. After 5 seconds it becomes the battery key: Garage -&gt; Collected -&gt; Inserted. Hold steps back; holding on Garage resets the PAF.</p><div id="f"></div>
+<script>
+let ws,uuid,action,s={};
+const send=(event,payload)=>ws.send(JSON.stringify({event,action,context:uuid,payload}));
+const el=(tag,p={})=>Object.assign(document.createElement(tag),p);
+function tick(parent,text,on,set){const l=el("label"),c=el("input",{type:"checkbox",checked:on});c.onchange=()=>{set(c.checked);send("setSettings",s)};l.append(c," "+text);parent.append(l)}
+function connectElgatoStreamDeckSocket(port,id,register,info,actionInfo){
+  uuid=id;const a=JSON.parse(actionInfo);action=a.action;s=a.payload.settings||{};
+  ws=new WebSocket("ws://127.0.0.1:"+port);ws.onopen=()=>ws.send(JSON.stringify({event:register,uuid}));
+  
+}
+</script>

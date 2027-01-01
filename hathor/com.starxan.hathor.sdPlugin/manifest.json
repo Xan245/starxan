@@ -1,11 +1,11 @@
 {
  "Name": "Hathor",
- "Version": "1.0.0.0",
+ "Version": "2.4.0.0",
  "Author": "Xan245",
  "UUID": "com.starxan.hathor",
- "Description": "Battery, alignment and timer keys for Hathor.",
+ "Description": "Status keys and cave timer for Hathor runs.",
  "Category": "Hathor",
- "CategoryIcon": "imgs/battery",
+ "CategoryIcon": "imgs/bat1",
  "Icon": "imgs/plugin",
  "SDKVersion": 2,
  "Software": {
@@ -27,10 +27,173 @@
  "CodePath": "bin/plugin.js",
  "Actions": [
   {
-   "Name": "Battery",
-   "UUID": "com.starxan.hathor.battery",
-   "Icon": "imgs/battery",
-   "PropertyInspectorPath": "ui/battery.html",
+   "Name": "PAF-I alignment",
+   "UUID": "com.starxan.hathor.paf1",
+   "Icon": "imgs/paf1",
+   "Tooltip": "Hathor PAF-I Alignment Status",
+   "PropertyInspectorPath": "ui/paf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/paf1",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "PAF-II alignment",
+   "UUID": "com.starxan.hathor.paf2",
+   "Icon": "imgs/paf2",
+   "Tooltip": "Hathor PAF-II Alignment Status",
+   "PropertyInspectorPath": "ui/paf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/paf2",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "PAF-III alignment",
+   "UUID": "com.starxan.hathor.paf3",
+   "Icon": "imgs/paf3",
+   "Tooltip": "Hathor PAF-III Alignment Status",
+   "PropertyInspectorPath": "ui/paf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/paf3",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "Battery I",
+   "UUID": "com.starxan.hathor.bat1",
+   "Icon": "imgs/bat1",
+   "Tooltip": "Hathor Battery I Status",
+   "PropertyInspectorPath": "ui/bat.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/bat1",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "Battery II",
+   "UUID": "com.starxan.hathor.bat2",
+   "Icon": "imgs/bat2",
+   "Tooltip": "Hathor Battery II Status",
+   "PropertyInspectorPath": "ui/bat.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/bat2",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "Battery III",
+   "UUID": "com.starxan.hathor.bat3",
+   "Icon": "imgs/bat3",
+   "Tooltip": "Hathor Battery III Status",
+   "PropertyInspectorPath": "ui/bat.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/bat3",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "PAF-I compact",
+   "UUID": "com.starxan.hathor.cpaf1",
+   "Icon": "imgs/cpaf1",
+   "Tooltip": "Hathor PAF-I Alignment and Battery Status",
+   "PropertyInspectorPath": "ui/cpaf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/cpaf1",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "PAF-II compact",
+   "UUID": "com.starxan.hathor.cpaf2",
+   "Icon": "imgs/cpaf2",
+   "Tooltip": "Hathor PAF-II Alignment and Battery Status",
+   "PropertyInspectorPath": "ui/cpaf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/cpaf2",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "PAF-III compact",
+   "UUID": "com.starxan.hathor.cpaf3",
+   "Icon": "imgs/cpaf3",
+   "Tooltip": "Hathor PAF-III Alignment and Battery Status",
+   "PropertyInspectorPath": "ui/cpaf.html",
+   "Controllers": [
+    "Keypad"
+   ],
+   "SupportedInMultiActions": false,
+   "UserTitleEnabled": true,
+   "States": [
+    {
+     "Image": "imgs/cpaf3",
+     "ShowTitle": false
+    }
+   ]
+  },
+  {
+   "Name": "OLP status",
+   "UUID": "com.starxan.hathor.olp",
+   "Icon": "imgs/olp",
+   "Tooltip": "Hathor Orbital Laser Platform Status",
+   "PropertyInspectorPath": "ui/olp.html",
    "Controllers": [
     "Keypad"
    ],
@@ -38,17 +201,17 @@
    "UserTitleEnabled": false,
    "States": [
     {
-     "Image": "imgs/battery",
+     "Image": "imgs/olp",
      "ShowTitle": false
     }
-   ],
-   "Tooltip": "Hathor Battery Status"
+   ]
   },
   {
-   "Name": "Aligned",
-   "UUID": "com.starxan.hathor.aligned",
-   "Icon": "imgs/aligned",
-   "PropertyInspectorPath": "ui/aligned.html",
+   "Name": "Fire and cave timer",
+   "UUID": "com.starxan.hathor.fire",
+   "Icon": "imgs/fire",
+   "Tooltip": "Hathor Cave Closure Timer",
+   "PropertyInspectorPath": "ui/fire.html",
    "Controllers": [
     "Keypad"
    ],
@@ -56,29 +219,28 @@
    "UserTitleEnabled": true,
    "States": [
     {
-     "Image": "imgs/aligned",
+     "Image": "imgs/fire",
      "ShowTitle": false
     }
-   ],
-   "Tooltip": "Hathor Alignment Status"
+   ]
   },
   {
-   "Name": "Cave close timer",
-   "UUID": "com.starxan.hathor.timer",
-   "Icon": "imgs/timer",
-   "PropertyInspectorPath": "ui/timer.html",
+   "Name": "Reset run",
+   "UUID": "com.starxan.hathor.reset",
+   "Icon": "imgs/reset",
+   "Tooltip": "Hathor Reset Run",
+   "PropertyInspectorPath": "ui/reset.html",
    "Controllers": [
     "Keypad"
    ],
    "SupportedInMultiActions": false,
-   "UserTitleEnabled": true,
+   "UserTitleEnabled": false,
    "States": [
     {
-     "Image": "imgs/timer",
+     "Image": "imgs/reset",
      "ShowTitle": false
     }
-   ],
-   "Tooltip": "Hathor Cave Closure Timer"
+   ]
   }
  ]
 }

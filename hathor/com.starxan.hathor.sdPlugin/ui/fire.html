@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>body{font:13px system-ui;color:#ddd;margin:12px}label{display:block;margin:6px 0}fieldset{border:1px solid #555;margin:10px 0}input:not([type=checkbox]){box-sizing:border-box;width:75%;background:#333;color:#fff;border:1px solid #666;padding:5px}</style>
+<p>Press when the cave opens to start the 2 hour timer. Hold to reset.</p><div id="f"></div>
+<script>
+let ws,uuid,action,s={};
+const send=(event,payload)=>ws.send(JSON.stringify({event,action,context:uuid,payload}));
+const el=(tag,p={})=>Object.assign(document.createElement(tag),p);
+function tick(parent,text,on,set){const l=el("label"),c=el("input",{type:"checkbox",checked:on});c.onchange=()=>{set(c.checked);send("setSettings",s)};l.append(c," "+text);parent.append(l)}
+function connectElgatoStreamDeckSocket(port,id,register,info,actionInfo){
+  uuid=id;const a=JSON.parse(actionInfo);action=a.action;s=a.payload.settings||{};
+  ws=new WebSocket("ws://127.0.0.1:"+port);ws.onopen=()=>ws.send(JSON.stringify({event:register,uuid}));
+  s.snd=s.snd||{};s.say=s.say||{};s.blk=s.blk||{five:true};
+  const defaults={"hour": "One hour left. Check for rock respawns.", "twenty": "Twenty minutes. Wrap up mining.", "five": "Five minutes. Clear the cave now.", "one": "Cave closure imminent"};
+  for(const [k,title,blink] of [["hour","1 hour left","Blink for 30 s"],["twenty","20 minutes left","Blink for 30 s"],["five","Last 5 minutes","Blink until closed"],["one","1 minute left"]]){
+    const g=el("fieldset");g.append(el("legend",{textContent:title}));document.getElementById("f").append(g);
+    tick(g,"Sound",s.snd[k]!==false,v=>s.snd[k]=v);
+    const l=el("label",{textContent:"Spoken phrase (blank = beeps)"}),i=el("input",{value:s.say[k]??defaults[k]}),b=el("button",{textContent:"Test"});
+    i.oninput=()=>{s.say[k]=i.value;send("setSettings",s)};b.onclick=e=>{e.preventDefault();send("sendToPlugin",{test:i.value})};
+    l.append(el("br"),i,b);g.append(l);
+    if(blink)tick(g,blink,s.blk[k]===true,v=>s.blk[k]=v);
+  }
+}
+</script>
