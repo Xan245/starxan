@@ -269,7 +269,12 @@ ws.on("message", raw => {
       store.timers[k.settings.id] = { vault: k.downAt, say: k.settings.say, snd: k.settings.snd };
     } else if (TIMERS[k.type]) {
       const say = k.settings.say;
-      if (run && now < run.end) return;
+      if (run && now < run.end) {
+        // a compboard found already counting: each press drops to the next whole minute, never below 1:00
+        const next = Math.floor((run.end - now - 1) / MIN) * MIN;
+        if (k.type !== "board" || next < MIN) return;
+        run.end = now + next; save(); drawAll(); return;
+      }
       store.timers[k.settings.id] = { end: now + TIMERS[k.type][1] * MIN, beeped: false, say, snd: k.settings.snd };
     } else return;
     save(); drawAll();

@@ -1,6 +1,6 @@
 {
  "Name": "Exec Hangar",
- "Version": "1.0.0.0",
+ "Version": "1.1.0.0",
  "Author": "Xan245",
  "UUID": "com.starxan.exechangar",
  "Description": "Executive hangar cycle and keycard timers.",
@@ -185,7 +185,7 @@
      "ShowTitle": false
     }
    ],
-   "PropertyInspectorPath": "ui/pi.html",
+   "PropertyInspectorPath": "ui/board.html",
    "Tooltip": "Compboard Timer"
   },
   {
